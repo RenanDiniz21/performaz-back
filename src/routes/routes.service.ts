@@ -12,7 +12,6 @@ import type {
 import { applyRouteClientVisitProgress } from "./route-progress";
 
 const XP_CHECKIN = 10;
-const XP_SALE = 50;
 
 @Injectable()
 export class RoutesService {

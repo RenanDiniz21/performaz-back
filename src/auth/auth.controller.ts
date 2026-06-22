@@ -1,6 +1,5 @@
 import { Body, Controller, Post, Req, UseGuards } from "@nestjs/common";
 import { ApiBearerAuth, ApiOperation, ApiTags } from "@nestjs/swagger";
-import { JwtAuthGuard } from "./guards/jwt-auth.guard";
 import { AuthService } from "./auth.service";
 import {
 	ChangeVendorPasswordDto,
@@ -8,6 +7,7 @@ import {
 	RefreshTokenDto,
 	VendorLoginDto,
 } from "./dto/login.dto";
+import { JwtAuthGuard } from "./guards/jwt-auth.guard";
 import type { JwtPayload } from "./strategies/jwt.strategy";
 
 @ApiTags("auth")

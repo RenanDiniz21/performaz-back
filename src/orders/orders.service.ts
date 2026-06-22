@@ -8,6 +8,11 @@ import type { CreateOrderDto } from "./dto/order.dto";
 import { applyOrderRouteProgress } from "./order-route-progress";
 import { applyOrderStats, applyOrderStatusTransition } from "./order-stats";
 
+type OrderMutationDb = Pick<
+	NodePgDatabase<typeof schema>,
+	"insert" | "select" | "update"
+>;
+
 @Injectable()
 export class OrdersService {
 	constructor(@Inject(DRIZZLE) private db: NodePgDatabase<typeof schema>) {}
@@ -235,7 +240,7 @@ export class OrdersService {
 	}
 
 	private async updateOrderGoals(
-		db: any,
+		db: OrderMutationDb,
 		{
 			vendorId,
 			orderDate,
@@ -278,7 +283,7 @@ export class OrdersService {
 	}
 
 	private async updateRouteProgressForOrder(
-		db: any,
+		db: OrderMutationDb,
 		{
 			vendorId,
 			clientId,

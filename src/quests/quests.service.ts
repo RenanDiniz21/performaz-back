@@ -78,11 +78,17 @@ export class QuestsService {
 		if (dto.startDate) updates.startDate = new Date(dto.startDate);
 		if (dto.endDate) updates.endDate = new Date(dto.endDate);
 
-		await this.db.update(schema.quests).set(updates).where(eq(schema.quests.id, id));
+		await this.db
+			.update(schema.quests)
+			.set(updates)
+			.where(eq(schema.quests.id, id));
 
 		if (dto.assignedToAll !== undefined || dto.vendorIds !== undefined) {
 			const assignedToAll = dto.assignedToAll ?? false;
-			const vendorIds = await this.resolveVendorIds(assignedToAll, dto.vendorIds);
+			const vendorIds = await this.resolveVendorIds(
+				assignedToAll,
+				dto.vendorIds,
+			);
 			await this.replaceAssignments(id, vendorIds);
 		}
 
@@ -126,7 +132,10 @@ export class QuestsService {
 				completedAt: schema.questProgress.completedAt,
 			})
 			.from(schema.questProgress)
-			.leftJoin(schema.vendors, eq(schema.questProgress.vendorId, schema.vendors.id));
+			.leftJoin(
+				schema.vendors,
+				eq(schema.questProgress.vendorId, schema.vendors.id),
+			);
 
 		return rows
 			.filter((row) => !questId || row.questId === questId)

@@ -50,10 +50,7 @@ export class QuestsController {
 
 	@Put(":id/progress")
 	@ApiOperation({ summary: "Atualizar progresso da missao" })
-	updateProgress(
-		@Param("id") id: string,
-		@Body() dto: UpdateQuestProgressDto,
-	) {
+	updateProgress(@Param("id") id: string, @Body() dto: UpdateQuestProgressDto) {
 		return this.questsService.updateProgress(id, dto);
 	}
 

@@ -15,11 +15,7 @@ import {
 	ApiTags,
 } from "@nestjs/swagger";
 import { JwtAuthGuard } from "../auth/guards/jwt-auth.guard";
-import {
-	CheckInDto,
-	CreateRouteDto,
-	VisitNoSaleDto,
-} from "./dto/route.dto";
+import { CheckInDto, CreateRouteDto, VisitNoSaleDto } from "./dto/route.dto";
 import { RoutesService } from "./routes.service";
 
 @ApiTags("routes")
