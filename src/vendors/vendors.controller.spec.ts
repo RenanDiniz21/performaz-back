@@ -23,7 +23,9 @@ describe("VendorsController", () => {
 			.compile();
 
 		app = module.createNestApplication();
-		app.useGlobalPipes(new ValidationPipe({ whitelist: true, transform: true }));
+		app.useGlobalPipes(
+			new ValidationPipe({ whitelist: true, transform: true }),
+		);
 		await app.init();
 	});
 

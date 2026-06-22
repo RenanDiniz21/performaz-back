@@ -59,7 +59,7 @@ export class NotificationsService {
 		return { ...notif, totalRecipients: vendorIds.length };
 	}
 
-	async markRead(notificationId: string, vendorId: string) {
+	async markRead(notificationId: string, _vendorId: string) {
 		const [recipient] = await this.db
 			.select()
 			.from(schema.notificationRecipients)

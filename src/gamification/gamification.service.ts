@@ -10,7 +10,7 @@ export class GamificationService {
 
 	async getLeaderboard(
 		metric: "xp" | "revenue" = "xp",
-		period: "diario" | "semanal" | "mensal" = "mensal",
+		_period: "diario" | "semanal" | "mensal" = "mensal",
 	) {
 		const vendors = await this.db
 			.select({

@@ -14,7 +14,11 @@ export function applyGoalProgress({
 	multiplier,
 }: ApplyGoalProgressInput) {
 	const delta =
-		type === "receita" ? orderTotal * multiplier : type === "vendas" ? multiplier : 0;
+		type === "receita"
+			? orderTotal * multiplier
+			: type === "vendas"
+				? multiplier
+				: 0;
 
 	return Math.max(0, Math.round((current + delta) * 100) / 100);
 }

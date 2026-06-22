@@ -21,6 +21,8 @@ import type { JwtPayload } from "./strategies/jwt.strategy";
 const MAX_ATTEMPTS = 5;
 const LOCK_MINUTES = 15;
 
+type LoginAttemptTable = typeof schema.users | typeof schema.vendors;
+
 @Injectable()
 export class AuthService {
 	constructor(
@@ -36,12 +38,7 @@ export class AuthService {
 			.where(eq(schema.users.email, dto.email));
 		if (!user) throw new UnauthorizedException("Credenciais inválidas");
 
-		await this.checkLock(
-			user.lockedUntil,
-			user.loginAttempts,
-			schema.users,
-			user.id,
-		);
+		await this.checkLock(user.lockedUntil);
 
 		const valid = await bcrypt.compare(dto.password, user.passwordHash);
 		if (!valid) {
@@ -64,12 +61,7 @@ export class AuthService {
 			.where(eq(schema.vendors.matricula, dto.matricula));
 		if (!vendor) throw new UnauthorizedException("Credenciais inválidas");
 
-		await this.checkLock(
-			vendor.lockedUntil,
-			vendor.loginAttempts,
-			schema.vendors,
-			vendor.id,
-		);
+		await this.checkLock(vendor.lockedUntil);
 
 		const valid = await bcrypt.compare(dto.password, vendor.passwordHash);
 		if (!valid) {
@@ -143,12 +135,7 @@ export class AuthService {
 		return { accessToken, refreshToken };
 	}
 
-	private async checkLock(
-		lockedUntil: Date | null,
-		attempts: number,
-		table: any,
-		id: string,
-	) {
+	private async checkLock(lockedUntil: Date | null) {
 		if (lockedUntil && lockedUntil > new Date()) {
 			throw new UnauthorizedException(
 				`Conta bloqueada. Tente novamente após ${lockedUntil.toISOString()}`,
@@ -156,7 +143,11 @@ export class AuthService {
 		}
 	}
 
-	private async incrementAttempts(table: any, id: string, current: number) {
+	private async incrementAttempts(
+		table: LoginAttemptTable,
+		id: string,
+		current: number,
+	) {
 		const attempts = current + 1;
 		const lock =
 			attempts >= MAX_ATTEMPTS
@@ -168,7 +159,7 @@ export class AuthService {
 			.where(eq(table.id, id));
 	}
 
-	private async resetAttempts(table: any, id: string) {
+	private async resetAttempts(table: LoginAttemptTable, id: string) {
 		await this.db
 			.update(table)
 			.set({ loginAttempts: 0, lockedUntil: null })
